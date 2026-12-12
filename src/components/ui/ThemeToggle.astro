@@ -36,8 +36,10 @@ import { Sun, Moon } from '@lucide/astro';
 
 <script>
   document.addEventListener('astro:page-load', () => {
-    const btns = document.querySelectorAll('.theme-toggle');
+    const btns = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
     btns.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
       btn.addEventListener('click', () => {
         const html = document.documentElement;
         const current = html.getAttribute('data-theme');

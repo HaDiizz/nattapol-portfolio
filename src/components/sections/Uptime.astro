@@ -146,7 +146,13 @@ import { Timer } from '@lucide/astro';
 
   gsap.registerPlugin(ScrollTrigger);
 
+  let uptimeRafId = 0;
+
   document.addEventListener('astro:page-load', () => {
+    if (uptimeRafId) {
+      cancelAnimationFrame(uptimeRafId);
+      uptimeRafId = 0;
+    }
     // 1. Entrance Animation using GSAP ScrollTrigger
     const header = document.querySelector('.uptime-header');
     const container = document.querySelector('.uptime-container');
@@ -253,7 +259,7 @@ import { Timer } from '@lucide/astro';
       if (elSeconds) elSeconds.innerText = seconds.toString().padStart(2, '0');
       if (elMs) elMs.innerText = milliseconds.toString().padStart(3, '0');
 
-      requestAnimationFrame(updateUptime);
+      uptimeRafId = requestAnimationFrame(updateUptime);
     }
 
     if (document.getElementById('uptime-years')) {

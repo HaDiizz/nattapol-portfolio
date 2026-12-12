@@ -59,6 +59,20 @@ export const experience = [
         desc: 'Designed and structured the Education Admin Portal for managing organizations, personnel, news, services, and workspaces within the Education Super App ecosystem. Designed and implemented Role-Based Access Control (RBAC) with roles and permissions to manage user access and control feature availability across the system. Conducted comprehensive unit testing using Vitest to ensure code quality and reliability.',
         tags: ['Vue', 'Vite', 'Vitest', 'RBAC', 'Education Platform'],
       },
+      {
+        name: 'Edu Pass',
+        desc: 'Developed the Edu Pass super app web client and BuzzBox personal cloud-drive web application for the education ecosystem. Built authentication with ID card/PIN/OTP and ThaID OAuth recovery, real-time chat and notifications via Centrifugo WebSockets, SSO ticket handoff for integrated services, and cloud-drive workflows including file upload queues, PDF/Markdown previews, search, and trash management.',
+        tags: [
+          'Vue 3',
+          'TypeScript',
+          'Vuetify',
+          'Pinia',
+          'Centrifugo',
+          'ThaID',
+          'SSO',
+          'Education Platform',
+        ],
+      },
     ],
   },
   {

@@ -1,8 +1,10 @@
 ---
-import { ArrowDownRight, FileText, MapPin } from '@lucide/astro';
+import { ArrowDownRight, Mail, MapPin } from '@lucide/astro';
 import { Image, getImage } from 'astro:assets';
 import profileRealImg from '../../assets/profile-real.jpg';
 import profileAvatarImg from '../../assets/profile-avatar.png';
+import { experience } from '../../data/experience';
+import { sideProjects } from '../../data/projects';
 
 const optRealImg = await getImage({
   src: profileRealImg,
@@ -26,6 +28,11 @@ if (m < 0 || (m === 0 && currentDate.getDate() < startDate.getDate())) {
   expYears--;
 }
 const expText = expYears > 0 ? `${expYears}y exp` : '<1y exp';
+const companyCount = experience.length;
+const totalProjects =
+  experience.reduce((sum, job) => sum + job.projects.length, 0) +
+  sideProjects.length;
+const projectStat = `${Math.floor(totalProjects / 5) * 5}+ shipped projects`;
 ---
 
 <section id="hero" class="pt-24 pb-8 md:pt-32 flex flex-col min-h-[90vh]">
@@ -145,13 +152,11 @@ const expText = expYears > 0 ? `${expYears}y exp` : '<1y exp';
         <ArrowDownRight class="w-5 h-5" />
       </a>
       <a
-        href="/docs/Nattapol_Singhad_Resume_CV.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="mailto:nattapol.dev@gmail.com"
         class="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 rounded-lg border border-[var(--border)] hover:bg-[var(--tag-bg)] transition-colors"
       >
-        <FileText class="w-5 h-5" />
-        Resume
+        <Mail class="w-5 h-5" />
+        Hire Me
       </a>
     </div>
   </div>
@@ -161,9 +166,9 @@ const expText = expYears > 0 ? `${expYears}y exp` : '<1y exp';
   >
     <span>{expText}</span>
     <span>&middot;</span>
-    <span>4 companies</span>
+    <span>{companyCount} companies</span>
     <span>&middot;</span>
-    <span>10+ shipped projects</span>
+    <span>{projectStat}</span>
   </div>
 </section>
 
